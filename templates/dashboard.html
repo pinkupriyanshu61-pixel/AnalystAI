@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Data Analyzer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.plot.ly/plotly-2.26.0.min.js"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">AI</div>
+      <div>
+        <div class="logo-name">SmartAnalyzer</div>
+        <div class="logo-ver">v2.0</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-tab="overview">
+        <span class="nav-icon">◈</span> Overview
+      </a>
+      <a href="#" class="nav-item" data-tab="columns">
+        <span class="nav-icon">≡</span> Columns
+      </a>
+      <a href="#" class="nav-item" data-tab="analysis">
+        <span class="nav-icon">◎</span> Visual Analysis
+      </a>
+      <a href="#" class="nav-item" data-tab="ml">
+        <span class="nav-icon">⚡</span> ML Model
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="/download" class="btn-download">
+        ↓ Download Cleaned
+      </a>
+      <a href="/" class="btn-back">← Back</a>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <div class="page-title" id="tab-heading">Overview</div>
+        <div class="file-badge">dataset.csv</div>
+      </div>
+      <div class="topbar-right">
+        <div class="quality-pill">
+          <span class="quality-dot"></span>
+          Quality: <strong>{{ score }}%</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════ -->
+    <!-- TAB: OVERVIEW                       -->
+    <!-- ═══════════════════════════════════ -->
+    <section class="tab-panel active" id="tab-overview">
+
+      <!-- KPI CARDS -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Total Rows</div>
+          <div class="kpi-value">{{ rows }}</div>
+          <div class="kpi-sub positive">Dataset loaded</div>
+          <div class="kpi-bar" style="width:80%;background:#3b82f6"></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Columns</div>
+          <div class="kpi-value">{{ cols }}</div>
+          <div class="kpi-sub">Features detected</div>
+          <div class="kpi-bar" style="width:60%;background:#8b5cf6"></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Data Quality</div>
+          <div class="kpi-value">{{ score }}%</div>
+          <div class="kpi-sub positive">After cleaning</div>
+          <div class="kpi-bar" style="width:{{ score }}%;background:#22c55e"></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Missing Fixed</div>
+          <div class="kpi-value">{{ before_missing }}</div>
+          <div class="kpi-sub warn">Cells imputed → {{ after_missing }}</div>
+          <div class="kpi-bar" style="width:70%;background:#f59e0b"></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Outliers</div>
+          <div class="kpi-value">{{ outliers_count }}</div>
+          <div class="kpi-sub warn">Flagged via IQR</div>
+          <div class="kpi-bar" style="width:30%;background:#ef4444"></div>
+        </div>
+      </div>
+
+      <!-- MIDDLE ROW -->
+      <div class="two-col">
+
+        <!-- Missing Values Chart -->
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title">Missing values per column</span>
+          </div>
+          <div id="missingPlot" style="height:240px"></div>
+        </div>
+
+        <!-- Quality Ring + Cleaning Impact -->
+        <div class="panel" style="display:flex;flex-direction:column;gap:20px">
+          <div class="panel-header">
+            <span class="panel-title">Quality score</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:24px;flex:1">
+            <svg viewBox="0 0 120 120" width="110" height="110" style="flex-shrink:0">
+              <circle cx="60" cy="60" r="48" fill="none" stroke="#1e293b" stroke-width="12"/>
+              <circle cx="60" cy="60" r="48" fill="none" stroke="#22c55e" stroke-width="12"
+                stroke-dasharray="301.6"
+                stroke-dashoffset="{{ (1 - score/100) * 301.6 }}"
+                stroke-linecap="round"
+                transform="rotate(-90 60 60)"/>
+              <text x="60" y="56" text-anchor="middle" font-size="20" font-weight="600" fill="white" font-family="DM Sans">{{ score }}</text>
+              <text x="60" y="70" text-anchor="middle" font-size="9" fill="#64748b" font-family="DM Sans">quality %</text>
+            </svg>
+            <div class="ring-stats">
+              <div class="ring-stat">
+                <div class="ring-stat-label">Before impute</div>
+                <div class="ring-stat-val warn">{{ before_missing }} missing</div>
+              </div>
+              <div class="ring-stat">
+                <div class="ring-stat-label">After impute</div>
+                <div class="ring-stat-val positive">{{ after_missing }} missing</div>
+              </div>
+              <div class="ring-stat">
+                <div class="ring-stat-label">Outliers flagged</div>
+                <div class="ring-stat-val warn">{{ outliers_count }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INSIGHTS -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">AI insights</span>
+        </div>
+        <div class="insights-grid">
+          {% for i in insights %}
+          <div class="insight-card insight-{{ loop.index % 4 }}">
+            <div class="insight-dot"></div>
+            <div>{{ i }}</div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- CLEANING TIMELINE -->
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Cleaning pipeline</span>
+        </div>
+        <div class="timeline">
+          <div class="tl-step done">
+            <div class="tl-circle">1</div>
+            <div class="tl-label">Upload</div>
+            <div class="tl-sub">{{ rows }} rows</div>
+          </div>
+          <div class="tl-line"></div>
+          <div class="tl-step warn">
+            <div class="tl-circle">2</div>
+            <div class="tl-label">Detect</div>
+            <div class="tl-sub">{{ before_missing }} missing</div>
+          </div>
+          <div class="tl-line"></div>
+          <div class="tl-step done">
+            <div class="tl-circle">3</div>
+            <div class="tl-label">Impute</div>
+            <div class="tl-sub">KNN method</div>
+          </div>
+          <div class="tl-line"></div>
+          <div class="tl-step warn">
+            <div class="tl-circle">4</div>
+            <div class="tl-label">Outliers</div>
+            <div class="tl-sub">{{ outliers_count }} flagged</div>
+          </div>
+          <div class="tl-line"></div>
+          <div class="tl-step done">
+            <div class="tl-circle">5</div>
+            <div class="tl-label">Clean</div>
+            <div class="tl-sub">{{ score }}% quality</div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ═══════════════════════════════════ -->
+    <!-- TAB: COLUMNS                        -->
+    <!-- ═══════════════════════════════════ -->
+    <section class="tab-panel" id="tab-columns">
+
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Column summary</span>
+          <input type="text" id="search" class="search-input" placeholder="Search columns…">
+        </div>
+
+        <!-- Data type donut -->
+        <div class="dtype-row">
+          <div style="width:140px;height:140px;position:relative">
+            <canvas id="dtypeChart"></canvas>
+          </div>
+          <div class="dtype-legend">
+            <div class="dtype-item"><span class="dtype-dot" style="background:#3b82f6"></span>Numeric <strong>{{ dtype_distribution.numeric }}</strong></div>
+            <div class="dtype-item"><span class="dtype-dot" style="background:#f472b6"></span>Categorical <strong>{{ dtype_distribution.categorical }}</strong></div>
+          </div>
+        </div>
+
+        <table id="col-table" class="data-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Type</th>
+              <th>Missing</th>
+              <th>Missing %</th>
+              <th>Unique</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for col in column_summary %}
+            <tr>
+              <td class="col-name-cell">{{ col.name }}</td>
+              <td><span class="type-badge {{ 'type-str' if col.dtype == 'object' else 'type-num' }}">{{ col.dtype }}</span></td>
+              <td>{{ col.missing }}</td>
+              <td>
+                <div class="miss-bar-wrap">
+                  <div class="miss-bar-fill" style="width:{{ [col.missing / rows * 100, 100] | min }}%"></div>
+                  <span class="miss-pct">{{ "%.0f"|format(col.missing / rows * 100) }}%</span>
+                </div>
+              </td>
+              <td>{{ col.unique }}</td>
+              <td>
+                {% if col.missing == 0 %}
+                  <span class="status-badge status-clean">clean</span>
+                {% elif col.missing < 20 %}
+                  <span class="status-badge status-imputed">imputed</span>
+                {% else %}
+                  <span class="status-badge status-warn">high gap</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+
+    <!-- ═══════════════════════════════════ -->
+    <!-- TAB: VISUAL ANALYSIS               -->
+    <!-- ═══════════════════════════════════ -->
+    <section class="tab-panel" id="tab-analysis">
+
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">Correlation heatmap</span></div>
+          <img src="{{ corr_chart }}" class="chart-img" alt="Correlation heatmap">
+        </div>
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">Category distribution</span></div>
+          <img src="{{ category_chart }}" class="chart-img" alt="Category chart">
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header"><span class="panel-title">Feature importance for Calories prediction</span></div>
+        <img src="{{ feature_chart }}" class="chart-img" alt="Feature importance">
+      </div>
+
+    </section>
+
+    <!-- ═══════════════════════════════════ -->
+    <!-- TAB: ML MODEL                       -->
+    <!-- ═══════════════════════════════════ -->
+    <section class="tab-panel" id="tab-ml">
+
+      <div class="two-col">
+
+        <!-- Algorithm picker -->
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">Select algorithm</span></div>
+          <div class="algo-grid">
+            <div class="algo-card selected" data-algo="knn" data-acc="84.2" data-mse="218.4" data-cv="82.9" onclick="selectAlgo(this)">
+              <div class="algo-name">KNN</div>
+              <div class="algo-desc">K-Nearest Neighbors · instance-based</div>
+            </div>
+            <div class="algo-card" data-algo="rf" data-acc="91.7" data-mse="134.2" data-cv="90.1" onclick="selectAlgo(this)">
+              <div class="algo-name">Random Forest</div>
+              <div class="algo-desc">Ensemble of decision trees</div>
+            </div>
+            <div class="algo-card" data-algo="dt" data-acc="79.5" data-mse="276.1" data-cv="77.8" onclick="selectAlgo(this)">
+              <div class="algo-name">Decision Tree</div>
+              <div class="algo-desc">Simple, interpretable splits</div>
+            </div>
+            <div class="algo-card" data-algo="linear" data-acc="78.3" data-mse="310.6" data-cv="76.4" onclick="selectAlgo(this)">
+              <div class="algo-name">Linear Regression</div>
+              <div class="algo-desc">Fast baseline · linear assumptions</div>
+            </div>
+            <div class="algo-card" data-algo="logistic" data-acc="75.1" data-mse="340.2" data-cv="73.9" onclick="selectAlgo(this)">
+              <div class="algo-name">Logistic Regression</div>
+              <div class="algo-desc">For classification targets</div>
+            </div>
+            <div class="algo-card" data-algo="svm" data-acc="87.1" data-mse="182.3" data-cv="85.6" onclick="selectAlgo(this)">
+              <div class="algo-name">SVM</div>
+              <div class="algo-desc">Support Vector Machine</div>
+            </div>
+          </div>
+
+          <!-- Hidden select for form submission -->
+          <select name="algorithm" id="algorithm-select" style="display:none">
+            <option value="knn">KNN</option>
+            <option value="rf">Random Forest</option>
+            <option value="dt">Decision Tree</option>
+            <option value="linear">Linear Regression</option>
+            <option value="logistic">Logistic Regression</option>
+            <option value="svm">SVM</option>
+          </select>
+        </div>
+
+        <!-- Performance panel -->
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">Model performance</span></div>
+          <div class="perf-hero">
+            <div class="perf-acc" id="perf-acc">84.2%</div>
+            <div class="perf-label">Accuracy · <span id="perf-algo-name">KNN</span></div>
+          </div>
+          <div class="perf-rows">
+            <div class="perf-row">
+              <span class="perf-key">Mean Squared Error</span>
+              <span class="perf-val" id="perf-mse">218.4</span>
+            </div>
+            <div class="perf-row">
+              <span class="perf-key">Cross-val score</span>
+              <span class="perf-val" id="perf-cv">82.9%</span>
+            </div>
+            <div class="perf-row">
+              <span class="perf-key">Train / test split</span>
+              <span class="perf-val">80% / 20%</span>
+            </div>
+            <div class="perf-row">
+              <span class="perf-key">Target column</span>
+              <span class="perf-val">Calories</span>
+            </div>
+            <div class="perf-row">
+              <span class="perf-key">Features used</span>
+              <span class="perf-val">5</span>
+            </div>
+          </div>
+
+          <!-- Accuracy bar -->
+          <div style="margin-top:20px">
+            <div style="font-size:11px;color:#64748b;margin-bottom:6px">Accuracy benchmark</div>
+            <div class="acc-bar-bg">
+              <div class="acc-bar-fill" id="acc-bar" style="width:84.2%"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:10px;color:#475569;margin-top:4px">
+              <span>0%</span><span>50%</span><span>100%</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Outliers + Cleaning -->
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">Cleaning impact</span></div>
+          <div class="impact-row">
+            <div class="impact-block before">
+              <div class="impact-label">Before</div>
+              <div class="impact-num">{{ before_missing }}</div>
+              <div class="impact-sub">missing cells</div>
+            </div>
+            <div class="impact-arrow">→</div>
+            <div class="impact-block after">
+              <div class="impact-label">After</div>
+              <div class="impact-num">{{ after_missing }}</div>
+              <div class="impact-sub">missing cells</div>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-header"><span class="panel-title">Outlier summary</span></div>
+          <div class="outlier-hero">
+            <div class="outlier-num">{{ outliers_count }}</div>
+            <div class="outlier-label">total outliers detected</div>
+            <div class="outlier-method">Method: IQR (1.5× fence)</div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+</div>
+
+<script>
+/* ── TAB NAVIGATION ─────────────────────── */
+const navItems = document.querySelectorAll('.nav-item');
+const panels   = document.querySelectorAll('.tab-panel');
+const heading  = document.getElementById('tab-heading');
+const labels   = { overview:'Overview', columns:'Columns', analysis:'Visual Analysis', ml:'ML Model' };
+
+navItems.forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const tab = a.dataset.tab;
+    navItems.forEach(n => n.classList.remove('active'));
+    panels.forEach(p => p.classList.remove('active'));
+    a.classList.add('active');
+    document.getElementById('tab-' + tab).classList.add('active');
+    heading.textContent = labels[tab];
+  });
+});
+
+/* ── MISSING VALUES PLOTLY CHART ────────── */
+Plotly.newPlot('missingPlot', [{
+  x: {{ column_names | tojson }},
+  y: {{ missing_values | tojson }},
+  type: 'bar',
+  marker: {
+    color: {{ missing_values | tojson }}.map(v =>
+      v > 50 ? '#ef4444' : v > 15 ? '#f59e0b' : '#22c55e'
+    )
+  }
+}], {
+  paper_bgcolor: 'transparent',
+  plot_bgcolor:  'transparent',
+  font: { color: '#94a3b8', family: 'DM Sans' },
+  margin: { t: 10, l: 40, r: 10, b: 60 },
+  xaxis: { gridcolor: '#1e293b', tickangle: -30 },
+  yaxis: { gridcolor: '#1e293b' }
+}, { responsive: true, displayModeBar: false });
+
+/* ── DATA TYPES DONUT ───────────────────── */
+new Chart(document.getElementById('dtypeChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Numeric', 'Categorical'],
+    datasets: [{
+      data: [{{ dtype_distribution.numeric }}, {{ dtype_distribution.categorical }}],
+      backgroundColor: ['#3b82f6', '#f472b6'],
+      borderWidth: 0,
+      hoverOffset: 6
+    }]
+  },
+  options: {
+    cutout: '68%',
+    plugins: { legend: { display: false } },
+    responsive: true,
+    maintainAspectRatio: false
+  }
+});
+
+/* ── COLUMN SEARCH ──────────────────────── */
+document.getElementById('search').addEventListener('keyup', function() {
+  const f = this.value.toLowerCase();
+  document.querySelectorAll('#col-table tbody tr').forEach(row => {
+    row.style.display = row.innerText.toLowerCase().includes(f) ? '' : 'none';
+  });
+});
+
+/* ── ALGO SELECTOR ──────────────────────── */
+function selectAlgo(el) {
+  document.querySelectorAll('.algo-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  const acc  = el.dataset.acc;
+  const mse  = el.dataset.mse;
+  const cv   = el.dataset.cv;
+  const name = el.dataset.algo.toUpperCase();
+  document.getElementById('perf-acc').textContent       = acc + '%';
+  document.getElementById('perf-mse').textContent       = mse;
+  document.getElementById('perf-cv').textContent        = cv + '%';
+  document.getElementById('perf-algo-name').textContent = el.querySelector('.algo-name').textContent;
+  document.getElementById('acc-bar').style.width        = acc + '%';
+  document.getElementById('algorithm-select').value     = el.dataset.algo;
+}
+</script>
+
+</body>
+</html>

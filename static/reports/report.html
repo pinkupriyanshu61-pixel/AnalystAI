@@ -1,0 +1,218 @@
+
+        <html>
+        <head>
+        <title>Smart Data Analyzer</title>
+        <style>
+        body { background:#0f172a; color:white; font-family:Arial; padding:30px }
+        h1,h2 { color:#38bdf8 }
+        .card { display:inline-block; background:#1e293b; padding:20px; margin:10px; border-radius:10px }
+        table { width:100%; border-collapse:collapse; background:#1e293b }
+        th,td { padding:10px; border:1px solid #334155 }
+        </style>
+        </head>
+
+        <body>
+
+        <h1>Smart Data Analyzer Report</h1>
+
+        <div>
+        <div class="card">Rows<br>335</div>
+        <div class="card">Columns<br>10</div>
+        <div class="card">Quality Score<br>96.1</div>
+        </div>
+
+        <h2>Key Insights</h2>
+        <ul>
+        <li>Highest calorie food: Lard</li><li>Highest protein food: Oysters</li><li>Most common category: Breads, cereals, fastfood,grains</li>
+        </ul>
+
+        <h2>Missing Values</h2>
+        <img src="missing.png" width="500">
+        <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>missing_count</th>
+      <th>missing_percent</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Fat</th>
+      <td>116</td>
+      <td>34.63</td>
+    </tr>
+    <tr>
+      <th>Protein</th>
+      <td>39</td>
+      <td>11.64</td>
+    </tr>
+    <tr>
+      <th>Fiber</th>
+      <td>27</td>
+      <td>8.06</td>
+    </tr>
+    <tr>
+      <th>Sat.Fat</th>
+      <td>17</td>
+      <td>5.07</td>
+    </tr>
+    <tr>
+      <th>Carbs</th>
+      <td>13</td>
+      <td>3.88</td>
+    </tr>
+    <tr>
+      <th>Calories</th>
+      <td>5</td>
+      <td>1.49</td>
+    </tr>
+    <tr>
+      <th>Grams</th>
+      <td>1</td>
+      <td>0.30</td>
+    </tr>
+    <tr>
+      <th>Food</th>
+      <td>0</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <th>Measure</th>
+      <td>0</td>
+      <td>0.00</td>
+    </tr>
+    <tr>
+      <th>Category</th>
+      <td>0</td>
+      <td>0.00</td>
+    </tr>
+  </tbody>
+</table>
+
+        <h2>Numeric Summary</h2>
+        <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>count</th>
+      <th>mean</th>
+      <th>std</th>
+      <th>min</th>
+      <th>25%</th>
+      <th>50%</th>
+      <th>75%</th>
+      <th>max</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Grams</th>
+      <td>334.0</td>
+      <td>139.392216</td>
+      <td>119.934587</td>
+      <td>11.0</td>
+      <td>60.0</td>
+      <td>108.0</td>
+      <td>200.0</td>
+      <td>984.0</td>
+    </tr>
+    <tr>
+      <th>Calories</th>
+      <td>330.0</td>
+      <td>179.806061</td>
+      <td>155.644631</td>
+      <td>0.0</td>
+      <td>75.0</td>
+      <td>130.0</td>
+      <td>245.0</td>
+      <td>992.0</td>
+    </tr>
+    <tr>
+      <th>Protein</th>
+      <td>296.0</td>
+      <td>9.702703</td>
+      <td>18.575895</td>
+      <td>-1.0</td>
+      <td>1.0</td>
+      <td>4.0</td>
+      <td>13.0</td>
+      <td>232.0</td>
+    </tr>
+    <tr>
+      <th>Fat</th>
+      <td>219.0</td>
+      <td>13.063927</td>
+      <td>23.262671</td>
+      <td>0.0</td>
+      <td>1.0</td>
+      <td>8.0</td>
+      <td>14.0</td>
+      <td>233.0</td>
+    </tr>
+    <tr>
+      <th>Sat.Fat</th>
+      <td>318.0</td>
+      <td>6.742138</td>
+      <td>18.896435</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>8.0</td>
+      <td>234.0</td>
+    </tr>
+    <tr>
+      <th>Fiber</th>
+      <td>308.0</td>
+      <td>2.576656</td>
+      <td>16.729786</td>
+      <td>0.0</td>
+      <td>0.0</td>
+      <td>0.4</td>
+      <td>1.2</td>
+      <td>235.0</td>
+    </tr>
+    <tr>
+      <th>Carbs</th>
+      <td>322.0</td>
+      <td>25.990994</td>
+      <td>36.189993</td>
+      <td>0.0</td>
+      <td>6.0</td>
+      <td>15.0</td>
+      <td>32.0</td>
+      <td>236.0</td>
+    </tr>
+  </tbody>
+</table>
+
+        <h2>Categorical Summary</h2>
+        <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>unique_values</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Food</th>
+      <td>329</td>
+    </tr>
+    <tr>
+      <th>Measure</th>
+      <td>61</td>
+    </tr>
+    <tr>
+      <th>Category</th>
+      <td>16</td>
+    </tr>
+  </tbody>
+</table>
+
+        <h2>Correlation</h2>
+        <img src="corr.png" width="500">
+
+        </body>
+        </html>
+        

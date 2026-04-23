@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AnalystAI — Your Personal Data Analyst</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="grid-bg"></div>
+<div class="glow-orb"></div>
+
+<!-- NAV -->
+<nav class="main-nav">
+  <div class="nav-left"><a href="/" class="logo">AnalystAI</a></div>
+  <ul class="nav-center">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#upload">Try it</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="/login" class="btn-login">Log In</a>
+    <a href="/signup" class="btn-signup">Sign Up</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-label">AI-Powered · No code needed · Free to start</div>
+  <h1>Your <span class="hl">Personal<br>Data Analyst</span></h1>
+  <p>Upload your dataset and get instant insights, visualizations, and ML predictions — in seconds.</p>
+  <div class="hero-btns">
+    <a href="#upload" class="btn-p">
+      Analyze your data
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </a>
+    <a href="#about" class="btn-o">Learn more</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stat-strip">
+  <div class="stat-item"><div class="stat-val"><span id="s1">0</span>K+</div><div class="stat-lbl">Datasets analysed</div></div>
+  <div class="stat-item"><div class="stat-val"><span id="s2">0</span>+</div><div class="stat-lbl">File formats supported</div></div>
+  <div class="stat-item"><div class="stat-val"><span id="s3">0</span>s</div><div class="stat-lbl">Avg. analysis time</div></div>
+  <div class="stat-item"><div class="stat-val"><span id="s4">0</span>%</div><div class="stat-lbl">No code required</div></div>
+</div>
+
+<!-- PREVIEW -->
+<!-- <section class="preview-section">
+  <div class="preview-wrap">
+    <div class="preview-glow"></div>
+    <div class="preview-frame">
+      <div class="preview-bar">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="url-bar">analystai.app/dashboard</div>
+      </div>
+      <img src="{{ url_for('static', filename='Media-Data-Analysis.jpeg') }}" alt="Dashboard Preview"/>
+    </div>
+  </div>
+</section> -->
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <div class="sec-label">Process</div>
+  <div class="sec-heading">How it works</div>
+  <div class="sec-sub">Four steps from raw file to actionable insight.</div>
+  <div class="flush steps-flow">
+    <div class="flow-step reveal"><div class="flow-num">01</div><div class="flow-icon">📤</div><div class="flow-title">Upload dataset</div><div class="flow-desc">Drop a CSV file — we parse headers, types, and structure automatically.</div></div>
+    <div class="flow-step reveal"><div class="flow-num">02</div><div class="flow-icon">🧹</div><div class="flow-title">Smart cleaning</div><div class="flow-desc">Missing values imputed via KNN, outliers flagged, duplicates removed.</div></div>
+    <div class="flow-step reveal"><div class="flow-num">03</div><div class="flow-icon">🤖</div><div class="flow-title">Analysis & ML</div><div class="flow-desc">Feature importance ranked, correlations mapped, model trained on your data.</div></div>
+    <div class="flow-step reveal"><div class="flow-num">04</div><div class="flow-icon">📊</div><div class="flow-title">Dashboard & export</div><div class="flow-desc">Explore an interactive dashboard and download your cleaned dataset.</div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="sec-label">What you get</div>
+  <div class="sec-heading">Everything in one place</div>
+  <div class="sec-sub">Cleaning, visualizations, ML models, and insights — all automated.</div>
+  <div class="flush feat-grid">
+    <div class="feat-card reveal"><div class="feat-icon fi-b">📊</div><div class="feat-title">Auto Visualizations</div><div class="feat-desc">Correlation heatmaps, distribution charts, and category breakdowns generated instantly.</div></div>
+    <div class="feat-card reveal"><div class="feat-icon fi-g">✨</div><div class="feat-title">Smart Data Cleaning</div><div class="feat-desc">KNN imputation and IQR-based outlier detection run automatically before you see results.</div></div>
+    <div class="feat-card reveal"><div class="feat-icon fi-a">⚡</div><div class="feat-title">Feature Importance</div><div class="feat-desc">Understand which columns drive your target variable, ranked by importance score.</div></div>
+    <div class="feat-card reveal"><div class="feat-icon fi-p">🤖</div><div class="feat-title">ML Model Selector</div><div class="feat-desc">Pick from KNN, Random Forest, SVM, or Linear Regression — no code, just click.</div></div>
+    <div class="feat-card reveal"><div class="feat-icon fi-k">📋</div><div class="feat-title">Column Intelligence</div><div class="feat-desc">Type detection, missing value analysis, and per-column quality scoring at a glance.</div></div>
+    <div class="feat-card reveal"><div class="feat-icon fi-t">⬇</div><div class="feat-title">Export Cleaned Data</div><div class="feat-desc">Download your cleaned dataset in its original format — ready for your next step.</div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ABOUT / MISSION -->
+<section class="section" id="about">
+  <div class="sec-label">Our mission</div>
+  <div class="sec-heading">Built to make data accessible to all</div>
+  <div class="sec-sub">AnalystAI was created with one goal: make data analysis fast, intelligent, and available to everyone — no coding required.</div>
+  <div class="mission-block">
+    <div class="m-cell ac reveal">
+      <div class="m-eye">What we believe</div>
+      <div class="m-title">Data insights shouldn't require a data science degree.</div>
+      <div class="m-body">We built AnalystAI because powerful data tools were locked behind expensive software and complex code. Our platform automates the hard parts — cleaning, modelling, visualizing — so you can focus on the story your data tells.</div>
+      <div class="tags"><span class="tag">No-code</span><span class="tag">Automated</span><span class="tag">Accessible</span><span class="tag">Open to all</span></div>
+    </div>
+    <div class="m-cell reveal">
+      <div class="m-eye">Who it's for</div>
+      <div class="m-title">Students, developers, analysts, and everyone in between.</div>
+      <div class="m-body">Whether you're a student exploring your first dataset, a developer adding analytics to a product, or a professional needing fast insights — AnalystAI handles the complexity so you don't have to.</div>
+      <div class="tags"><span class="tag">Students</span><span class="tag">Developers</span><span class="tag">Analysts</span><span class="tag">Professionals</span></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- TEAM -->
+<section class="section" id="team">
+  <div class="sec-label">The people</div>
+  <div class="sec-heading">Meet the team</div>
+  <div class="sec-sub">A small group of developers who built something they wished existed.</div>
+  <div class="flush team-grid">
+    <div class="team-card reveal">
+      <div class="av av-b">ST</div>
+      <div><div class="m-name">Srishti Tripathi</div><span class="m-role r-fe">Frontend Developer</span></div>
+      <div class="m-desc">Designed the UI/UX, layout system, responsiveness, and the complete visual experience of the platform.</div>
+      <div class="skills"><span class="sk">HTML/CSS</span><span class="sk">JavaScript</span><span class="sk">UX Design</span><span class="sk">Responsive</span></div>
+    </div>
+    <div class="team-card reveal">
+      <div class="av av-p">PS</div>
+      <div><div class="m-name">Omi Mishra</div><span class="m-role r-fs">Full-Stack Developer</span></div>
+      <div class="m-desc">Built Flask routes, backend APIs, handled app integration, and contributed across frontend and data layers.</div>
+      <div class="skills"><span class="sk">Flask</span><span class="sk">Python</span><span class="sk">REST APIs</span><span class="sk">Integration</span></div>
+    </div>
+    <div class="team-card reveal">
+      <div class="av av-g">OM</div>
+      <div><div class="m-name">Priyanshu Sahai</div><span class="m-role r-da">Data Analyst</span></div>
+      <div class="m-desc">Built the ML pipeline, data preprocessing logic, KNN imputation, and the full visualization system.</div>
+      <div class="skills"><span class="sk">scikit-learn</span><span class="sk">Pandas</span><span class="sk">Plotly</span><span class="sk">ML Models</span></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- UPLOAD -->
+<section class="upload-section" id="upload">
+  <div class="sec-label">Get started</div>
+  <div class="upload-heading">Drop your dataset</div>
+  <div class="upload-sub">Supports CSV files · Full analysis in under 10 seconds</div>
+  <form id="analyzeForm" action="/analyze" method="POST" enctype="multipart/form-data"
+        style="width:100%;max-width:560px;display:flex;flex-direction:column;align-items:center;gap:16px">
+    <div class="upload-zone" id="dropZone">
+      <input class="file-input" type="file" name="file" accept=".csv" required id="fileInput">
+      <div class="up-icon">📂</div>
+      <div class="up-title">Click to browse or drag & drop</div>
+      <div class="up-sub">CSV files up to 50MB</div>
+      <div class="file-chosen" id="fileName"></div>
+    </div>
+    <button class="submit-btn" type="submit">
+      Analyze Data
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+  </form>
+  <div id="result"></div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <span>© 2025 AnalystAI — All rights reserved.</span>
+  <div style="display:flex;gap:20px">
+    <a href="#hero">Home</a><a href="#about">About</a><a href="#team">Team</a>
+    <a href="/login">Log In</a><a href="/signup">Sign Up</a>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+<script>
+/* CURSOR */
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function loop(){rx+=(mx-rx)*.18;ry+=(my-ry)*.18;cur.style.left=mx+'px';cur.style.top=my+'px';ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);})();
+
+/* COUNTERS */
+function animCount(el,target,dur){let s=0,step=target/(dur/16);const t=setInterval(()=>{s=Math.min(s+step,target);el.textContent=Math.round(s);if(s>=target)clearInterval(t);},16);}
+const so=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){animCount(document.getElementById('s1'),12,1200);animCount(document.getElementById('s2'),6,900);animCount(document.getElementById('s3'),8,800);animCount(document.getElementById('s4'),100,1400);so.disconnect();}});},{threshold:.4});
+const strip=document.querySelector('.stat-strip');if(strip)so.observe(strip);
+
+/* SCROLL REVEAL */
+const ro=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>{e.target.style.opacity='1';e.target.style.transform='translateY(0)';},e.target.dataset.d||0);ro.unobserve(e.target);}});},{threshold:.1});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.opacity='0';el.style.transform='translateY(18px)';el.style.transition='opacity .5s ease,transform .5s ease';el.dataset.d=(i%4)*80;ro.observe(el);});
+
+/* DRAG & DROP */
+const dz=document.getElementById('dropZone');
+['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('drag-over');}));
+['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('drag-over');if(ev==='drop'&&e.dataTransfer.files[0]){const fi=document.getElementById('fileInput');const dt=new DataTransfer();dt.items.add(e.dataTransfer.files[0]);fi.files=dt.files;show(e.dataTransfer.files[0].name);}}));
+document.getElementById('fileInput').addEventListener('change',function(){if(this.files[0])show(this.files[0].name);});
+function show(n){const fn=document.getElementById('fileName');fn.textContent=n;fn.style.display='block';}
+
+/* ACTIVE NAV */
+const secs=document.querySelectorAll('section[id]');
+const links=document.querySelectorAll('.nav-center a');
+window.addEventListener('scroll',()=>{let cur='';secs.forEach(s=>{if(window.scrollY>=s.offsetTop-100)cur=s.id;});links.forEach(a=>{const active=a.getAttribute('href')==='#'+cur;a.style.color=active?'var(--accent2)':'';a.style.background=active?'var(--lift)':'';});});
+</script>
+</body>
+</html>
